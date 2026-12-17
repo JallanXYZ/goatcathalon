@@ -64,6 +64,7 @@
       var tick = $('.tick', b); if (tick) tick.textContent = on ? ROMAN[picks.indexOf(b)] : '';
     });
     slots.forEach(function (s, i) { s.classList.toggle('full', i < picks.length); });
+    var tray = $('#tray'); if (tray && picks.length) tray.classList.add('active');
     if (countEl) countEl.textContent = picks.length + ' of 3';
     if (pickedEl) {
       $$('li', pickedEl).forEach(function (li, i) {
@@ -133,7 +134,7 @@
     var svg = doc.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
     svg.innerHTML = '<path fill="url(#wx)" d="M60 3c7 0 9 5 15 6s11-2 15 3 1 10 5 15 9 5 10 11-4 9-3 15 6 9 3 15-9 5-11 10 1 11-4 15-10 0-15 4-7 9-15 9-9-5-15-6-11 2-15-3-1-10-5-15-9-5-10-11 4-9 3-15-6-9-3-15 9-5 11-10-1-11 4-15 10 0 15-4 8-9 15-9z"/>' +
       '<circle cx="60" cy="60" r="40" fill="none" stroke="#5e100d" stroke-width="3" opacity=".6"/><circle cx="60" cy="60" r="35" fill="none" stroke="#d76a5f" stroke-width="1" opacity=".55"/>' +
-      '<use href="#goat" x="30" y="27" width="60" height="60" fill="#5e100d" opacity=".85"/><use href="#goat" x="29" y="26" width="60" height="60" fill="#e9887d" opacity=".55"/>';
+      '<use href="#goat" x="31" y="29" width="60" height="60" fill="#3d0907" opacity=".9"/><use href="#goat" x="29.5" y="27.5" width="60" height="60" fill="#f2a197" opacity=".8"/>';
     return svg;
   }
   function buildCert(d) {
@@ -246,8 +247,8 @@
     var wg = x.createRadialGradient(cx - 30, cy - 35, 10, cx, cy, R + 10); wg.addColorStop(0, '#c9443a'); wg.addColorStop(.6, '#8c1d18'); wg.addColorStop(1, '#5e100d');
     x.fillStyle = wg; x.fill(); x.restore();
     x.strokeStyle = 'rgba(94,16,13,.7)'; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, R - 26, 0, Math.PI * 2); x.stroke();
-    x.save(); x.translate(cx - 47, cy - 51); x.scale(.94, .94); x.fillStyle = 'rgba(94,16,13,.9)'; GOAT.forEach(function (p) { x.fill(new Path2D(p)); });
-    x.translate(-1.5, -1.5); x.fillStyle = 'rgba(233,136,125,.5)'; GOAT.forEach(function (p) { x.fill(new Path2D(p)); }); x.restore();
+    x.save(); x.translate(cx - 47, cy - 51); x.scale(.94, .94); x.fillStyle = 'rgba(61,9,7,.92)'; GOAT.forEach(function (p) { x.fill(new Path2D(p)); });
+    x.translate(-1.5, -1.5); x.fillStyle = 'rgba(242,161,151,.78)'; GOAT.forEach(function (p) { x.fill(new Path2D(p)); }); x.restore();
     x.fillStyle = 'rgba(255,215,200,.75)'; x.font = '700 15px ' + CZ; x.textAlign = 'center';
     var label = 'TRIA REGNA · UNA CORONA · ';
     x.save(); x.translate(cx, cy); var step = (Math.PI * 2) / label.length;

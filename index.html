@@ -62,7 +62,7 @@
 
 <main id="main">
 <section class="hero" aria-labelledby="title"><div class="wrap">
-  <button type="button" class="seal-btn" id="seal" aria-label="The Seal of the Office of the GOATcathalon">
+  <button type="button" class="seal-btn" id="seal"><span class="vh">The Seal of the Office of the GOATcathalon</span>
     <svg class="seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
       <circle cx="120" cy="120" r="117" fill="#10131b" stroke="url(#gl)" stroke-width="3"/>
       <circle cx="120" cy="120" r="110" fill="none" stroke="#d4aa4a" stroke-width="1" stroke-dasharray="1 3"/>
@@ -75,7 +75,7 @@
   </button>
   <p class="kicker">The Office of the GOATcathalon proclaims</p>
   <h1 class="wordmark" id="title"><span class="g shimmer">GOAT</span>cathalon</h1>
-  <p class="tagline">Three master-level achievements. Three S-tier sports. One crown.</p>
+  <p class="tagline">Three master-level achievements. Three <span class="nw">S-tier</span> sports. One crown.</p>
   <p class="lede">In an age of AI, humankind needs a new challenge. We have GOATs in many sports. But who can claim a GOATcathalon, and with it <strong>the Triple Crown</strong>?</p>
   <div class="cta">
     <a class="btn primary" href="#declare">Declare your three</a>
@@ -261,7 +261,7 @@
     <p class="small">Details on how to submit a claim will be published here. Anyone may claim, for themselves or for someone else, living or dead.</p>
     <p class="small"><strong>Petitions process opens soon</strong>, too: proposals to recognise a new category, judged against the <a href="rules.html#petitions">petition criteria</a>.</p>
   </div>
-  <p class="quote">“Three master-level achievements. Three S-tier sports. One crown. Who can claim the GOATcathalon?”</p>
+  <p class="quote">“Three master-level achievements. Three <span class="nw">S-tier</span> sports. One crown. Who can claim the GOATcathalon?”</p>
   <div class="share" id="share">
     <button type="button" class="btn primary" id="shareBtn">Spread the word</button>
     <button type="button" class="btn ghost" id="copyLink">Copy link</button>
@@ -278,26 +278,26 @@
   <p class="sub">The Office is self-funded, which is to say unfunded. Those who wish to sustain its solemn work may contribute to the addresses below.</p>
   <div class="donate-grid">
     <div class="donate-card">
-      <img class="qr" src="assets/qr/donate-btc.svg" alt="QR code for the Bitcoin donation address" width="168" height="168" loading="lazy">
+      <img class="qr" src="assets/qr/donate-btc.svg" alt="QR code for the Bitcoin donation address" width="168" height="168">
       <h3>Bitcoin</h3>
       <p class="chain">Native SegWit · on-chain BTC</p>
       <code class="addr" id="addr-btc" data-chain="Bitcoin (native SegWit)">bc1q6jwv33lgekr25chgy9kee3l4u0mqy6qkp7xrwu</code>
-      <button type="button" class="btn ghost copy" data-target="addr-btc" data-copy="bc1q6jwv33lgekr25chgy9kee3l4u0mqy6qkp7xrwu" aria-label="Copy the Bitcoin address">Copy address</button>
+      <button type="button" class="btn ghost copy" data-target="addr-btc" data-copy="bc1q6jwv33lgekr25chgy9kee3l4u0mqy6qkp7xrwu" aria-label="Copy address: Bitcoin">Copy address</button>
     </div>
     <div class="donate-card">
-      <img class="qr" src="assets/qr/donate-eth.svg" alt="QR code for the Ethereum / EVM donation address" width="168" height="168" loading="lazy">
+      <img class="qr" src="assets/qr/donate-eth.svg" alt="QR code for the Ethereum / EVM donation address" width="168" height="168">
       <h3>Ethereum / EVM</h3>
       <p class="chain">ETH, USDC, USDT and other tokens</p>
       <code class="addr" id="addr-eth" data-chain="Ethereum / EVM">0x637409F776C6c8b32De210A2eA60E3a8ab6A92B9</code>
-      <button type="button" class="btn ghost copy" data-target="addr-eth" data-copy="0x637409F776C6c8b32De210A2eA60E3a8ab6A92B9" aria-label="Copy the Ethereum / EVM address">Copy address</button>
+      <button type="button" class="btn ghost copy" data-target="addr-eth" data-copy="0x637409F776C6c8b32De210A2eA60E3a8ab6A92B9" aria-label="Copy address: Ethereum / EVM">Copy address</button>
       <p class="small note">Ethereum address also accepts USDC/USDT and tokens on Base, Arbitrum, Optimism and Polygon; send only on EVM networks.</p>
     </div>
     <div class="donate-card">
-      <img class="qr" src="assets/qr/donate-sol.svg" alt="QR code for the Solana donation address" width="168" height="168" loading="lazy">
+      <img class="qr" src="assets/qr/donate-sol.svg" alt="QR code for the Solana donation address" width="168" height="168">
       <h3>Solana</h3>
       <p class="chain">SOL and SPL tokens</p>
       <code class="addr" id="addr-sol" data-chain="Solana">2xiZpCcnNdLtCA9447a6QkFonyC6XVqU71zo6QH2UYvY</code>
-      <button type="button" class="btn ghost copy" data-target="addr-sol" data-copy="2xiZpCcnNdLtCA9447a6QkFonyC6XVqU71zo6QH2UYvY" aria-label="Copy the Solana address">Copy address</button>
+      <button type="button" class="btn ghost copy" data-target="addr-sol" data-copy="2xiZpCcnNdLtCA9447a6QkFonyC6XVqU71zo6QH2UYvY" aria-label="Copy address: Solana">Copy address</button>
     </div>
   </div>
   <div class="donate-foot">
