@@ -7,7 +7,8 @@
     "serve": "http-server .. -p 8080 -s -c-1",
     "test": "playwright test",
     "screens": "playwright test --project=screens",
-    "lhci": "lhci autorun --config=./lighthouserc.json"
+    "lhci": "lhci autorun --config=./lighthouserc.json",
+    "og-image": "node tools/make-og.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
