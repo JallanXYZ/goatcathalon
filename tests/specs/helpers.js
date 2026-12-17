@@ -34,13 +34,4 @@ function watchErrors(page) {
   return errors;
 }
 
-/** Choose three categories, sign and seal the Declaration using the mouse. */
-async function sealDeclaration(page, picks = [1, 7, 14], name = 'Ada the Unbeaten') {
-  for (const n of picks) await page.click(`.cat[data-cat="${n}"]`);
-  await page.fill('#declName', name);
-  await page.check('#human');
-  await page.click('#sealBtn');
-  await page.waitForSelector('#cert .wax-seal');
-}
-
-module.exports = { PAGES, WIDTHS, readDonations, watchErrors, sealDeclaration };
+module.exports = { PAGES, WIDTHS, readDonations, watchErrors };

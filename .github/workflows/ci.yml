@@ -34,10 +34,10 @@ jobs:
       - name: Install headless Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: "Checks: overflow, errors, links, donations, keyboard, reduced motion, content, axe"
+      - name: "Checks: overflow, text fit at 320-1440px and 1-1.3x text, page length, errors, links, donations, keyboard, reduced motion, content, axe"
         run: npx playwright test --project=checks
 
-      - name: Screenshots (390x844, 430x932, 1440x900 and the Declaration in use)
+      - name: Screenshots (390x844, 430x932, 1440x900, and 384x854 at DPR 3 with 1x and 1.3x text)
         if: ${{ !cancelled() }}
         run: npx playwright test --project=screens
 

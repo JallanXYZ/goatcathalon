@@ -1,7 +1,7 @@
 // Site checks for goatcathalon.com (static). Run: npx playwright test --project=checks
 const { test, expect } = require('@playwright/test');
 const axeModule = require('@axe-core/playwright');
-const { PAGES, WIDTHS, readDonations, watchErrors, sealDeclaration } = require('./helpers');
+const { PAGES, WIDTHS, readDonations, watchErrors } = require('./helpers');
 
 const AxeBuilder = axeModule.default || axeModule.AxeBuilder;
 const SITE_HOST = 'goatcathalon.com';
@@ -34,10 +34,10 @@ test.describe('1. no horizontal overflow', () => {
     }
   }
 
-  test('index @ 360px with the Declaration sealed and the menu open', async ({ page }) => {
+  test('index @ 360px with every fold and the menu open', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/index.html', { waitUntil: 'networkidle' });
-    await sealDeclaration(page, [4, 6, 16], 'Maximiliana Wolfeschlegelsteinhausen');
+    for (const sum of await page.locator('details.fold > summary').all()) await sum.click();
     await page.click('.menu summary');
     const { sw, vw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: window.innerWidth }));
     expect(sw).toBeLessThanOrEqual(vw);
@@ -63,12 +63,12 @@ test.describe('2. clean loads', () => {
   test('index: interacting raises no errors', async ({ page }) => {
     const errors = watchErrors(page);
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/index.html', { waitUntil: 'networkidle' });
-    await sealDeclaration(page);
-    await page.click('#copyDecl');
-    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#dlBtn')]);
-    expect(download.suggestedFilename()).toBe('goatcathalon-declaration.png');
-    await page.evaluate(() => window.GOAT.summon());
+    for (const sum of await page.locator('details.fold > summary').all()) { await sum.click(); await sum.click(); }
+    await page.click('#copyLink');
+    await expect(page.locator('#shareMsg')).toHaveText(/Link copied/);
+    await page.click('button.copy >> nth=0');
     await page.waitForTimeout(300);
     expect(errors).toEqual([]);
   });
@@ -138,9 +138,12 @@ test.describe('3. links and anchors', () => {
     }
     await page.goto('/#donate');
     await expect(page.locator('#donate h2')).toHaveText('Support the Office');
-    for (const id of ['concept', 'achievements', 'declare', 'hall', 'office', 'claim', 'donate']) {
+    for (const id of ['concept', 'achievements', 'hall', 'masters', 'office', 'claim', 'donate']) {
       await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
     }
+    // The retired Declaration of Intent: old #declare links land harmlessly on the Rules.
+    await page.goto('/index.html#declare');
+    await expect(page).toHaveURL(/rules\.html#the-goatcathalon$/);
   });
 });
 
@@ -233,61 +236,14 @@ test.describe('5. keyboard', () => {
     }
   }
 
-  test('index: after sealing, the certificate actions are reachable too', async ({ page }) => {
+  test('index @ 390px with the folds open: Tab reaches everything inside them too', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/index.html', { waitUntil: 'networkidle' });
-    await sealDeclaration(page);
-    await page.focus('body');
-    const { missed, noFocusStyle } = await tabThrough(page);
+    await page.evaluate(() => document.querySelectorAll('details.fold').forEach((d) => { d.open = true; }));
+    const { expected, missed, noFocusStyle } = await tabThrough(page);
+    expect(expected.length).toBeGreaterThan(15);
     expect(missed).toEqual([]);
     expect(noFocusStyle).toEqual([]);
-  });
-
-  test('pick-your-three works with the keyboard alone', async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/index.html', { waitUntil: 'networkidle' });
-    const cat = (n) => page.locator(`.cat[data-cat="${n}"]`);
-    await cat(1).focus(); await page.keyboard.press('Enter');
-    await cat(7).focus(); await page.keyboard.press('Space');
-    await cat(19).focus(); await page.keyboard.press('Enter');
-    for (const n of [1, 7, 19]) await expect(cat(n)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#count')).toHaveText('3 of 3');
-    // A fourth is refused, politely.
-    await cat(2).focus(); await page.keyboard.press('Enter');
-    await expect(cat(2)).toHaveAttribute('aria-pressed', 'false');
-    await expect(cat(2)).toHaveAttribute('aria-disabled', 'true');
-    await expect(page.locator('#pickMsg')).toHaveText(/Three is the number/);
-    // Un-pick and re-pick with Space.
-    await cat(19).focus(); await page.keyboard.press('Space');
-    await expect(cat(19)).toHaveAttribute('aria-pressed', 'false');
-    await cat(12).focus(); await page.keyboard.press('Space');
-    await expect(cat(12)).toHaveAttribute('aria-pressed', 'true');
-    // Clerk's remarks apply the rules.
-    await expect(page.locator('#remarks')).toContainText('final or deciding match');
-    await expect(page.locator('#remarks')).toContainText('Only human athletes may claim.');
-    // Sign, affirm and seal by keyboard.
-    await page.locator('#declName').focus();
-    await page.keyboard.type('Keyboard Kate');
-    await page.keyboard.press('Enter'); // implicit submit before affirming: refused, humans only
-    await expect(page.locator('#declMsg')).toHaveText(/humans only/);
-    await page.locator('#declName').focus();
-    await page.keyboard.press('Tab');
-    await expect(page.locator('#human')).toBeFocused();
-    await page.keyboard.press('Space');
-    await expect(page.locator('#human')).toBeChecked();
-    await page.keyboard.press('Tab');
-    await expect(page.locator('#sealBtn')).toBeFocused();
-    await page.keyboard.press('Enter');
-    const cert = page.locator('#cert');
-    await expect(cert).toContainText('Declaration of Intent');
-    await expect(cert).toContainText('Keyboard Kate');
-    for (const t of ['Tennis', 'Winter Olympic Games', 'Football (soccer)']) await expect(cert).toContainText(t);
-    // Copy as text by keyboard.
-    await page.locator('#copyDecl').focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#certMsg')).toHaveText(/copied/i);
-    const clip = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clip).toContain('DECLARATION OF INTENT');
-    expect(clip).toContain('Keyboard Kate');
   });
 
   test('the mobile menu opens and closes by keyboard', async ({ page }) => {
@@ -301,11 +257,6 @@ test.describe('5. keyboard', () => {
     await expect(page).toHaveURL(/#achievements$/);
   });
 
-  test('the goat answers the Konami code', async ({ page }) => {
-    await page.goto('/index.html');
-    for (const k of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) await page.keyboard.press(k);
-    await expect(page.locator('.toast')).toContainText('GOAT');
-  });
 });
 
 /* 6. Reduced motion ------------------------------------------------------- */
@@ -343,26 +294,6 @@ test.describe('6. reduced motion', () => {
     });
   }
 
-  test('index: interactions skip JS animation', async ({ page }) => {
-    await page.goto('/index.html', { waitUntil: 'networkidle' });
-    await sealDeclaration(page);
-    await expect(page.locator('#cert')).not.toHaveClass(/fresh/);
-    await expect(page.locator('#cert .wax-seal')).not.toHaveClass(/stamping/);
-    await page.evaluate(() => window.GOAT.summon());
-    await expect(page.locator('.goat-run')).toHaveCount(1);
-    await expect(page.locator('.goat-run')).not.toHaveClass(/\bgo\b/);
-    await page.focus('.cat[data-cat="2"]');
-    expect(await motionReport(page)).toEqual([]);
-  });
-
-  test('without reduced motion, the seal does turn (control)', async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: 'no-preference' });
-    const page = await ctx.newPage();
-    await page.goto('/index.html', { waitUntil: 'networkidle' });
-    const n = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
-    expect(n).toBeGreaterThan(0);
-    await ctx.close();
-  });
 });
 
 /* 7. Content guards ----------------------------------------------------------- */
@@ -388,6 +319,17 @@ test.describe('7. content guards', () => {
     const idx = await page.$$eval('[data-cat]', (els) => els.map((e) => [e.dataset.cat, e.querySelector('.t').textContent.replace(/^\d+\.\s*/, ''), e.querySelector('.d').textContent]));
     expect(idx.map((r) => r.map(norm))).toEqual(rules.map((r) => r.map(norm)));
     expect(rules).toHaveLength(20);
+  });
+
+  test('the retired Declaration of Intent, picker and easter egg are gone', async ({ page, request }) => {
+    for (const url of ['/index.html', '/rules.html', '/404.html']) {
+      await page.goto(url);
+      const html = await page.content();
+      for (const bad of [/Declaration of Intent/i, /Declare your three/i, /#declare/, /id="declare"/, /Konami/i, /goat-run/, /rates the odds/i]) expect(html, `${url} ${bad}`).not.toMatch(bad);
+      await expect(page.locator('button.cat, #tray, #declForm, #cert')).toHaveCount(0);
+    }
+    const js = await (await request.get('/assets/app.js')).text();
+    for (const bad of [/canvas/i, /KONAMI/, /summonGoat/, /picks/]) expect(js, String(bad)).not.toMatch(bad);
   });
 
   test('required wording is present', async ({ page }) => {
@@ -438,6 +380,12 @@ test.describe('7. content guards', () => {
     expect((await (await request.get('/CNAME')).text()).trim()).toBe('goatcathalon.com');
     expect((await request.get('/.nojekyll')).status()).toBe(200);
   });
+
+  test('stylesheet and script links carry the current content hash', async () => {
+    const { execFileSync } = require('child_process');
+    const path = require('path');
+    expect(() => execFileSync('node', [path.join(__dirname, '..', 'tools', 'version-assets.js'), '--check'], { stdio: 'pipe' })).not.toThrow();
+  });
 });
 
 /* 8. Accessibility (axe) ---------------------------------------------------- */
@@ -457,10 +405,10 @@ test.describe('8. axe: no serious or critical violations', () => {
       });
     }
   }
-  test('index with a sealed Declaration and remarks', async ({ page }) => {
+  test('index @ 390px with every fold open', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/index.html', { waitUntil: 'networkidle' });
-    await sealDeclaration(page, [3, 13, 17]);
-    await page.waitForTimeout(900);
+    await page.evaluate(() => document.querySelectorAll('details.fold').forEach((d) => { d.open = true; }));
     expect(await run(page)).toEqual([]);
   });
 });
