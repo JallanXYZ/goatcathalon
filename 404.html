@@ -6,22 +6,42 @@
 <title>Page not found · The GOATcathalon</title>
 <meta name="description" content="The Office of the GOATcathalon could not find this page.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0d12">
 <base href="/">
+<meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
+<script>document.documentElement.className+=' js'</script>
+<script src="assets/app.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap nav">
-  <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="34" height="34"><span><b>GOAT</b>cathalon</span></a>
-  <nav aria-label="Main"><ul><li><a href="rules.html">Rules</a></li><li><a href="./#hall">Hall of Claimants</a></li><li><a href="./#claim">Submit a claim</a></li><li><a href="./#donate">Support</a></li></ul></nav>
+  <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="32" height="32"><span><b>GOAT</b>cathalon</span></a>
+  <nav aria-label="Main">
+    <ul class="navlinks"><li><a href="./">Home</a></li><li><a href="rules.html">Rules</a></li><li><a href="./#declare">Declare</a></li><li><a href="./#hall">Register</a></li><li><a href="./#donate">Support</a></li></ul>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="./">Home</a></li><li><a href="rules.html">Rules</a></li><li><a href="./#declare">Declare</a></li><li><a href="./#hall">Register</a></li><li><a href="./#donate">Support</a></li></ul></details>
+  </nav>
 </div></header>
-<main class="hero" style="border-top:0;min-height:60vh"><div class="wrap">
-  <img src="assets/favicon.svg" alt="Seal of the Office of the GOATcathalon" width="96" height="96">
-  <p class="kicker" style="margin-top:1rem">The Office of the GOATcathalon regrets to announce</p>
-  <h1>404</h1>
+<main id="main" class="lost"><div class="wrap">
+  <svg class="goat" viewBox="0 0 240 150" role="img" aria-label="A lost goat wearing a small crown, looking puzzled">
+    <g fill="none" stroke="#d4aa4a" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"><path d="M10 140c30-20 50 10 80-6s40-30 60-10"/></g>
+    <g transform="translate(60 18)">
+      <path d="M22 62c0-14 16-22 40-22h26c14 0 20 8 20 18s-8 18-20 18H46c-14 0-24-4-24-14z" fill="#efe7d3" stroke="#0b0d12" stroke-width="2"/>
+      <path d="M24 58l-10-8 5 13z" fill="#efe7d3"/>
+      <g stroke="#efe7d3" stroke-width="6" stroke-linecap="round"><path d="M38 80v28M52 80v28M84 80v28M96 80v28"/></g>
+      <path d="M104 50l12-18c4-6 11-6 15 0 3 4 1 10-3 12l-8 5 5 13-10 3z" fill="#efe7d3" stroke="#0b0d12" stroke-width="2"/>
+      <path d="M118 32c-3-10-10-16-20-15 7 3 11 8 12 15z" fill="#d4aa4a"/>
+      <circle cx="122" cy="38" r="2" fill="#0b0d12"/><path d="M123 46l3 14-5-2z" fill="#0b0d12"/>
+      <path d="M110 4l3 7 5-6 3 8 3-8 5 6 3-7-2 12h-18z" fill="#d4aa4a" transform="rotate(-14 120 10)"/>
+      <text x="146" y="26" font-family="Cinzel,serif" font-size="28" font-weight="700" fill="#f3d98b">?</text>
+    </g>
+  </svg>
+  <p class="kicker">The Office of the GOATcathalon regrets to announce</p>
+  <h1 class="big">404</h1>
   <p class="tagline">This page, unlike the Triple Crown, could not be claimed.</p>
   <hr class="rule">
   <p class="lede">The page you seek is not in the Register. Perhaps it never was. The Office has searched, solemnly.</p>
@@ -30,6 +50,6 @@
     <a class="btn ghost" href="rules.html">Read the Rules</a>
   </div>
 </div></main>
-<footer><div class="wrap"><p>The Office of the GOATcathalon · Tria Regna, Una Corona · Est. 17 December 2026</p></div></footer>
+<footer><div class="wrap"><p class="motto">Tria Regna · Una Corona</p><p>The Office of the GOATcathalon · Est. 17 December 2026</p><p>Tribute references only. No athlete, league or event endorses or is affiliated with the Office.</p></div></footer>
 </body>
 </html>

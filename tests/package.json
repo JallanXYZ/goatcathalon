@@ -1,0 +1,18 @@
+{
+  "name": "goatcathalon-site-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright, axe and Lighthouse checks for the static GOATcathalon site",
+  "scripts": {
+    "serve": "http-server .. -p 8080 -s -c-1",
+    "test": "playwright test",
+    "screens": "playwright test --project=screens",
+    "lhci": "lhci autorun --config=./lighthouserc.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@lhci/cli": "^0.15.0",
+    "@playwright/test": "^1.49.0",
+    "http-server": "^14.1.1"
+  }
+}
