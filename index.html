@@ -31,7 +31,7 @@
 <header class="top"><div class="wrap nav">
   <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="34" height="34"><span><b>GOAT</b>cathalon</span></a>
   <nav aria-label="Main"><ul>
-    <li><a href="#concept">Concept</a></li><li><a href="#achievements">Achievements</a></li><li><a href="rules.html">Rules</a></li><li><a href="#hall">Hall of Claimants</a></li><li><a href="#office">The Office</a></li><li><a href="#claim">Submit a claim</a></li>
+    <li><a href="#concept">Concept</a></li><li><a href="#achievements">Achievements</a></li><li><a href="rules.html">Rules</a></li><li><a href="#hall">Hall of Claimants</a></li><li><a href="#office">The Office</a></li><li><a href="#claim">Submit a claim</a></li><li><a href="#donate">Support</a></li>
   </ul></nav>
 </div></header>
 
@@ -139,11 +139,57 @@
     <a class="btn ghost" href="mailto:?subject=The%20GOATcathalon&body=Who%20can%20claim%20the%20GOATcathalon%3F%20https%3A%2F%2Fgoatcathalon.com">Share by email</a>
   </div>
 </div></section>
+
+<section id="donate" class="donate"><div class="wrap">
+  <h2>Support the Office</h2>
+  <p class="sub">The Office is self-funded, which is to say unfunded. Those who wish to sustain its solemn work may contribute to the addresses below.</p>
+  <div class="donate-grid">
+    <div class="donate-card">
+      <img class="qr" src="assets/qr/donate-btc.svg" alt="QR code for the Bitcoin donation address" width="168" height="168" loading="lazy">
+      <h3>Bitcoin</h3>
+      <p class="chain">Native SegWit · on-chain BTC</p>
+      <code class="addr" id="addr-btc">bc1q6jwv33lgekr25chgy9kee3l4u0mqy6qkp7xrwu</code>
+      <button type="button" class="btn ghost copy" data-target="addr-btc" aria-label="Copy the Bitcoin address">Copy address</button>
+      
+    </div>
+    <div class="donate-card">
+      <img class="qr" src="assets/qr/donate-eth.svg" alt="QR code for the Ethereum / EVM donation address" width="168" height="168" loading="lazy">
+      <h3>Ethereum / EVM</h3>
+      <p class="chain">ETH, USDC, USDT and other tokens</p>
+      <code class="addr" id="addr-eth">0x637409F776C6c8b32De210A2eA60E3a8ab6A92B9</code>
+      <button type="button" class="btn ghost copy" data-target="addr-eth" aria-label="Copy the Ethereum / EVM address">Copy address</button>
+      <p class="small note">Ethereum address also accepts USDC/USDT and tokens on Base, Arbitrum, Optimism and Polygon; send only on EVM networks.</p>
+    </div>
+    <div class="donate-card">
+      <img class="qr" src="assets/qr/donate-sol.svg" alt="QR code for the Solana donation address" width="168" height="168" loading="lazy">
+      <h3>Solana</h3>
+      <p class="chain">SOL and SPL tokens</p>
+      <code class="addr" id="addr-sol">2xiZpCcnNdLtCA9447a6QkFonyC6XVqU71zo6QH2UYvY</code>
+      <button type="button" class="btn ghost copy" data-target="addr-sol" aria-label="Copy the Solana address">Copy address</button>
+      
+    </div>
+  </div>
+  <p class="small" style="margin-top:1.6rem">Check the address carefully before sending. Crypto transactions cannot be reversed.</p>
+  <p class="small">Donations are voluntary gifts to a parody sporting body and are non-refundable; nothing is purchased.</p>
+</div></section>
 </main>
 
 <footer><div class="wrap">
-  <p><b>GOAT</b>cathalon · The Office of the GOATcathalon · Est. 17 December 2026</p>
+  <p><b>GOAT</b>cathalon · The Office of the GOATcathalon · Est. 17 December 2026 · <a href="#donate">Support the Office</a></p>
   <p>A tongue-in-cheek, self-proclaimed competition. Not affiliated with, endorsed by, or connected to any league, federation, team, athlete or film. Sport names are used only to describe achievements. No tracking, no cookies.</p>
 </div></footer>
+<script>
+(function(){
+  document.querySelectorAll('button.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el=document.getElementById(b.getAttribute('data-target'));
+      var text=el.textContent.trim();
+      var done=function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t;},1800);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+      function fallback(){var r=document.createRange();r.selectNodeContents(el);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');done();}catch(e){}sel.removeAllRanges();}
+    });
+  });
+})();
+</script>
 </body>
 </html>
