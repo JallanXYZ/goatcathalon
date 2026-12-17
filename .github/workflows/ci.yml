@@ -88,4 +88,5 @@ jobs:
         with:
           name: lighthouse-reports
           path: tests/.lighthouseci/
+          include-hidden-files: true
           retention-days: 14
